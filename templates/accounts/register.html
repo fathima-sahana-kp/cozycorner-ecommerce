@@ -1,0 +1,227 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Account | CozyCorner{% endblock %}
+
+{% block content %}
+
+<section class="register-section py-5">
+    <div class="container">
+        <div class="row justify-content-center align-items-center">
+
+            <div class="col-md-7 col-lg-5">
+
+                <div class="register-card">
+
+                    <div class="text-center mb-4">
+
+                        <div class="register-icon">
+                            <i class="bi bi-person-heart"></i>
+                        </div>
+
+                        <p class="register-label">WELCOME TO COZYCORNER</p>
+
+                        <h2 class="register-title">
+                            Create Your Account
+                        </h2>
+
+                        <p class="register-subtitle">
+                            Join us and make every corner feel like home.
+                        </p>
+
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {% for field in form %}
+                            <div class="mb-3">
+
+                                <label class="form-label">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% if field.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ field.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+                        {% endfor %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <button type="submit" class="register-btn">
+                            Create Account
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+
+                    </form>
+
+                    <div class="register-divider">
+                        <span>ALREADY A MEMBER?</span>
+                    </div>
+
+                    <p class="text-center mb-0 login-text">
+                        Already have an account?
+                        <a href="{% url 'login' %}">Sign in</a>
+                    </p>
+
+                </div>
+
+                <p class="text-center register-footer">
+                    <i class="bi bi-shield-check me-1"></i>
+                    Your information is safe with us.
+                </p>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.register-section {
+    background: #F8F7F0;
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+}
+
+.register-card {
+    background: #FFFFFF;
+    padding: 42px;
+    border-radius: 20px;
+    border: 1px solid #E8EBDD;
+    box-shadow: 0 15px 45px rgba(48, 56, 45, 0.09);
+}
+
+.register-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #E8EBDD;
+    color: #64765B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
+}
+
+.register-label {
+    color: #64765B;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.register-title {
+    color: #30382D;
+    font-size: 29px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.register-subtitle {
+    color: #858B7E;
+    font-size: 14px;
+}
+
+.register-card .form-label {
+    color: #30382D;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.register-card input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #E1E5DA;
+    border-radius: 9px;
+    background: #FCFCF9;
+    outline: none;
+    transition: 0.3s;
+}
+
+.register-card input:focus {
+    border-color: #64765B;
+    box-shadow: 0 0 0 3px rgba(100, 118, 91, 0.12);
+}
+
+.register-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #30382D;
+    color: white;
+    font-weight: 600;
+    margin-top: 12px;
+    transition: 0.3s;
+}
+
+.register-btn:hover {
+    background: #64765B;
+    transform: translateY(-2px);
+}
+
+.register-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #A0A597;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin: 28px 0 18px;
+}
+
+.register-divider::before,
+.register-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #E8EBDD;
+}
+
+.login-text {
+    color: #777D70;
+    font-size: 14px;
+}
+
+.login-text a {
+    color: #64765B;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.login-text a:hover {
+    color: #30382D;
+    text-decoration: underline;
+}
+
+.register-footer {
+    color: #858B7E;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+@media (max-width: 576px) {
+    .register-card {
+        padding: 28px 22px;
+    }
+
+    .register-title {
+        font-size: 25px;
+    }
+}
+</style>
+
+{% endblock %}

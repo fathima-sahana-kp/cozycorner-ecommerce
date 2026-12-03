@@ -1,0 +1,196 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | CozyCorner{% endblock %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6 hero-content">
+
+                <p class="hero-eyebrow">
+                    <span></span> WELCOME TO COZYCORNER
+                </p>
+
+                <h1>
+                    A Home That Feels
+                    <span>Beautifully Yours.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover thoughtfully selected home accessories
+                    that bring timeless beauty, warmth and elegance
+                    to every corner of your home.
+                </p>
+
+                <a href="#categories" class="btn shop-btn">
+                    Explore Collection
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+                <div class="hero-note">
+                    <i class="bi bi-house-heart"></i>
+                    Thoughtful Details. Beautiful Living.
+                </div>
+
+            </div>
+
+            <!-- Clickable Hero Image -->
+            <div class="col-lg-6 mt-4 mt-lg-0">
+                <a href="{% url 'product_list' %}"
+                   class="text-decoration-none">
+
+                    <div class="hero-image-wrap">
+                        <img
+                            src="../static/images/Screenshot 2026-12-02 231135.png"
+                            alt="Elegant living room interior"
+                            class="hero-image">
+
+                        <div class="hero-image-label">
+                            <span>CURATED LUXURY</span>
+                            <small>Handpicked Home Decor</small>
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Shop By Category Section -->
+<section class="category-section py-5" id="categories">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <p class="category-subtitle">EXPLORE OUR COLLECTION</p>
+            <h2 class="section-title">Shop By Category</h2>
+            <p>Find something special for every corner of your home.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Category 1: Wall Decor -->
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'product_list' %}"
+                   class="text-decoration-none text-dark">
+
+                    <div class="category-card">
+                        <img src="https://cdn.shopify.com/s/files/1/0270/7796/7917/files/Modern_Abstract_Architectural_Wall_Art_Fine_Art_Canvas_Prints_Geometrical_Textural_Neutral_Colors_Pictures_For_Luxury_Living_Roo_1.jpg?v=1646094535"
+                             alt="Wall Decor">
+
+                        <div class="category-content">
+                            <h4>Wall Decor</h4>
+                            <p>Beautiful details for your walls.</p>
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+
+            <!-- Category 2: Lighting -->
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'product_list' %}"
+                   class="text-decoration-none text-dark">
+
+                    <div class="category-card">
+                        <img src="https://sovala.fr/cdn/shop/files/couverture-categorie-luminaire-interieur-sovala.png?v=1711448605&width=1400"
+                             alt="Lighting">
+
+                        <div class="category-content">
+                            <h4>Lighting</h4>
+                            <p>Bring warmth into your home.</p>
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+
+            <!-- Category 3: Kitchen Accessories -->
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'product_list' %}"
+                   class="text-decoration-none text-dark">
+
+                    <div class="category-card">
+                        <img src="https://assets.pbimgs.com/pbimgs/ab/images/dp/wcm/202552/0002/mason-stoneware-canisters-z.jpg"
+                             alt="Kitchen Accessories">
+
+                        <div class="category-content">
+                            <h4>Kitchen Accessories</h4>
+                            <p>Make your kitchen beautiful.</p>
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+
+            <!-- Category 4: Decorative Items -->
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'product_list' %}"
+                   class="text-decoration-none text-dark">
+
+                    <div class="category-card">
+                        <img src="https://jasmineandjadeinteriors.com/cdn/shop/products/2A.jpg?v=1675328368&width=1445"
+                             alt="Decorative Items">
+
+                        <div class="category-content">
+                            <h4>Decorative Items</h4>
+                            <p>Little details, big difference.</p>
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+
+            <!-- Category 5: Cushions & Throws -->
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'product_list' %}"
+                   class="text-decoration-none text-dark">
+
+                    <div class="category-card">
+                        <img src="https://ckliving.co.uk/cdn/shop/files/51e0f9c8-01da-4b33-9afa-32415acaee5e.png?v=1781425213&width=800"
+                             alt="Cushions and Throws">
+
+                        <div class="category-content">
+                            <h4>Cushions & Throws</h4>
+                            <p>Add comfort and style.</p>
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+
+            <!-- Category 6: Storage & Organization -->
+            <div class="col-md-6 col-lg-4">
+                <a href="{% url 'product_list' %}"
+                   class="text-decoration-none text-dark">
+
+                    <div class="category-card">
+                        <img src="https://api-prod.freedom.com.au/medias/800Wx800H-24484336-LIF-1-ORIGINAL.jpeg?context=bWFzdGVyfGltYWdlc3wyNzA1MDF8aW1hZ2UvanBlZ3xhRGd6TDJnd01pODVNelV5T1RNME5UZzRORFEyTHpnd01GZDRPREF3U0Y4eU5EUTRORE16Tmw5TVNVWmZNVjlQVWtsSFNVNUJUQzVxY0dWbnxlOThjZmJkYWU3MjBjYTIyODI5MGQyMjlmOTVhYWIyNGU4ZjIwOTE1NWZiMmIyOThhY2JjMWJkYjllYTIwZDcy"
+                             alt="Storage and Organization">
+
+                        <div class="category-content">
+                            <h4>Storage & Organization</h4>
+                            <p>Keep your space neat and organized.</p>
+                        </div>
+                    </div>
+
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

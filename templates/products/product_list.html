@@ -1,0 +1,102 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Shop | CozyCorner{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="container">
+
+        <!-- Page Heading -->
+        <div class="text-center mb-5">
+            <p class="category-subtitle">OUR COLLECTION</p>
+            <h1 class="section-title">Explore Our Products</h1>
+            <p>Beautiful details to make your home feel special.</p>
+        </div>
+        <form method="GET" action="{% url 'product_list' %}" class="mb-4">
+                <div class="input-group mx-auto" style="max-width: 500px;">
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search for products..."
+                        value="{{ search_query|default:'' }}"
+                    >
+
+                    <button class="btn btn-dark" type="submit">
+                        <i class="bi bi-search me-1"></i>
+                        Search
+                    </button>
+
+                </div>
+            </form>
+
+        <!-- Category Filter -->
+        <div class="d-flex justify-content-center flex-wrap gap-2 mb-5">
+            <a href="{% url 'product_list' %}"
+            class="btn {% if not selected_category %}btn-dark{% else %}btn-outline-dark{% endif %}">
+                All Products
+            </a>
+
+            {% for category in categories %}
+              <a href="?category={{ category.id }}"
+                class="btn {% if selected_category == category.id|stringformat:'s' %}btn-dark{% else %}btn-outline-dark{% endif %}">
+                    {{ category.name }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <!-- Product Cards -->
+        <div class="row g-4">
+
+            {% for product in products %}
+                <div class="col-lg-3 col-md-4 col-sm-6">
+
+                    <div class="category-card h-100">
+
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}"
+                                 alt="{{ product.name }}">
+                        {% else %}
+                            <div class="bg-light text-center p-5">
+                                No Image Available
+                            </div>
+                        {% endif %}
+
+                        <div class="category-content">
+
+                            <h4>{{ product.name }}</h4>
+
+                            <p class="mb-2">
+                                {{ product.category.name }}
+                            </p>
+
+                            <h5 class="fw-bold">
+                                ₹{{ product.price }}
+                            </h5>
+
+                            <a href="{% url 'product_detail' product.id %}"
+                               class="btn btn-dark mt-2">
+                                View Details
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            {% empty %}
+                <div class="col-12 text-center">
+                    <h4>No products found.</h4>
+                    <p>Sorry, we couldn't find any products matching your search. Try another keyword</p>
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

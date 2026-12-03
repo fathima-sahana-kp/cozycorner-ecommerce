@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout | CozyCorner{% endblock %}
+
+{% block content %}
+
+<section class="py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <p class="text-uppercase fw-semibold" style="color: #64765B; letter-spacing: 3px;">
+                COMPLETE YOUR PURCHASE
+            </p>
+            <h1 class="fw-bold">Checkout</h1>
+            <p class="text-muted">Almost there! Enter your delivery details.</p>
+        </div>
+
+        <div class="row g-5">
+
+            <!-- Delivery Form -->
+            <div class="col-lg-7">
+                <div class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+
+                    <h4 class="fw-bold mb-4">
+                        <i class="bi bi-geo-alt me-2" style="color: #64765B;"></i>
+                        Delivery Information
+                    </h4>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Full Name</label>
+                            {{ form.full_name }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Phone Number</label>
+                            {{ form.phone }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Address</label>
+                            {{ form.address }}
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">City</label>
+                                {{ form.city }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">State</label>
+                                {{ form.state }}
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">Pincode</label>
+                            {{ form.pincode }}
+                        </div>
+
+                        <button type="submit" class="btn btn-dark btn-lg w-100">
+                            Place Order
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="col-lg-5">
+                <div class="rounded-4 p-4" style="background-color: #E8EBDD;">
+
+                    <h4 class="fw-bold mb-4">Order Summary</h4>
+
+                    {% for item in cart_items %}
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <div>
+                            <h6 class="fw-semibold mb-1">{{ item.product.name }}</h6>
+                            <small class="text-muted">Quantity: {{ item.quantity }}</small>
+                        </div>
+
+                        <span class="fw-semibold">
+                            ₹{{ item.product.price|floatformat:2 }}
+                        </span>
+
+                    </div>
+                    {% endfor %}
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+                        <span class="fw-semibold">Total Amount</span>
+                        <h5 class="fw-bold">₹{{ total|floatformat:2 }}</h5>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,535 @@
+/* =========================================
+   COZYCORNER - EMERALD & GOLD LUXURY THEME
+========================================= */
+
+:root {
+    --emerald: #123C32;
+    --emerald-dark: #0B2922;
+    --emerald-light: #E8F0EB;
+
+    --gold: #C5A45B;
+    --gold-light: #E0C98F;
+
+    --ivory: #F8F5EC;
+    --white: #FFFFFF;
+
+    --text-dark: #26312D;
+    --text-muted: #777D76;
+    --border: #E9E4D8;
+}
+
+/* =========================================
+   GENERAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--ivory);
+    color: var(--text-dark);
+    margin: 0;
+}
+
+a {
+    transition: all 0.3s ease;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.cozy-navbar {
+    background-color: var(--white) !important;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 3px 18px rgba(18, 60, 50, 0.06);
+}
+
+.cozy-navbar .navbar-brand {
+    color: var(--emerald) !important;
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+}
+
+.brand-dot {
+    color: var(--gold);
+}
+
+.brand-tagline {
+    display: block;
+    width: 100%;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #8B806D;
+    font-weight: 500;
+    margin-top: 6px;
+}
+
+.cozy-navbar .nav-link {
+    color: var(--emerald) !important;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 12px 16px !important;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.cozy-navbar .nav-link:hover {
+    color: var(--gold) !important;
+}
+
+.cozy-navbar .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    left: 16px;
+    width: 0;
+    height: 2px;
+    background-color: var(--gold);
+    transition: width 0.3s ease;
+}
+
+.cozy-navbar .nav-link:hover::after {
+    width: calc(100% - 32px);
+}
+
+/* Cart */
+.cart-link {
+    color: var(--emerald);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.cart-link i {
+    font-size: 19px;
+    margin-right: 5px;
+}
+
+.cart-link:hover {
+    color: var(--gold);
+}
+
+/* Login Button */
+.login-btn {
+    background-color: var(--emerald);
+    color: var(--white);
+    text-decoration: none;
+    padding: 11px 25px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--emerald);
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: var(--gold);
+    border-color: var(--gold);
+    color: var(--emerald-dark);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn-dark,
+.shop-btn {
+    background-color: var(--emerald) !important;
+    border-color: var(--emerald) !important;
+    color: var(--white) !important;
+    border-radius: 4px;
+    padding: 13px 27px;
+    transition: all 0.3s ease;
+}
+
+.btn-dark:hover,
+.shop-btn:hover {
+    background-color: var(--gold) !important;
+    border-color: var(--gold) !important;
+    color: var(--emerald-dark) !important;
+}
+
+.btn-outline-dark {
+    color: var(--emerald) !important;
+    border-color: var(--emerald) !important;
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--emerald) !important;
+    color: var(--white) !important;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero-section {
+    position: relative;
+    padding: 90px 0 !important;
+    overflow: hidden;
+    background: linear-gradient(120deg, var(--ivory) 0%, var(--emerald-light) 100%);
+}
+
+/* soft gold glow behind the image side */
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(197, 164, 91, 0.22), transparent 70%);
+    pointer-events: none;
+}
+
+/* ---------- Text side ---------- */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding-right: 35px;
+}
+
+.hero-section .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #A17D36;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.4;
+    margin-bottom: 22px;
+}
+
+.hero-section .hero-eyebrow span {
+    display: inline-block;
+    width: 36px;
+    height: 2px;
+    background-color: var(--gold);
+}
+
+.hero-section h1 {
+    color: var(--emerald-dark);
+    font-size: 56px;
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+}
+
+.hero-section h1 span {
+    display: block;
+    color: #A17D36;
+}
+
+.hero-section .hero-description {
+    color: #52645A;
+    font-size: 17px;
+    line-height: 1.9;
+    max-width: 480px;
+    margin-bottom: 32px;
+}
+
+.hero-section .shop-btn {
+    padding: 15px 32px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 8px 20px rgba(18, 60, 50, 0.22);
+}
+
+.hero-section .shop-btn:hover {
+    transform: translateY(-2px);
+}
+
+.hero-note {
+    margin-top: 34px;
+    color: var(--emerald);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+}
+
+.hero-note i {
+    color: var(--gold);
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+/* ---------- Image side ---------- */
+
+.hero-image-wrap {
+    position: relative;
+    padding: 0 18px 18px 0;
+}
+
+/* gold frame behind the image */
+.hero-image-wrap::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 88%;
+    height: 88%;
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+    z-index: 0;
+}
+
+/* emerald tint over the photo so it matches the theme */
+.hero-image-wrap::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 18px;
+    bottom: 18px;
+    background: linear-gradient(135deg,
+                rgba(18, 60, 50, 0.28) 0%,
+                rgba(18, 60, 50, 0.05) 55%,
+                rgba(197, 164, 91, 0.14) 100%);
+    border-radius: 6px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-image {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 500px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+    box-shadow: 0 20px 45px rgba(18, 60, 50, 0.20);
+}
+
+/* label card on the image */
+.hero-image-label {
+    position: absolute;
+    z-index: 3;
+    bottom: 40px;
+    left: -20px;
+    background-color: var(--emerald-dark);
+    padding: 16px 26px;
+    border-left: 4px solid var(--gold);
+    border-radius: 3px;
+    box-shadow: 0 10px 28px rgba(11, 41, 34, 0.30);
+}
+
+.hero-image-label span {
+    display: block;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.hero-image-label small {
+    color: #D5DFD9;
+    font-size: 12px;
+}
+
+/* =========================================
+   CATEGORY SECTION
+========================================= */
+
+.category-section {
+    background-color: var(--ivory);
+    padding: 85px 0 !important;
+}
+
+.category-subtitle {
+    color: #A17D36;
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.section-title {
+    color: var(--emerald-dark);
+    font-weight: 750;
+    font-size: 40px;
+    margin-bottom: 18px;
+}
+
+.category-section .text-center > p:last-child {
+    color: var(--text-muted);
+}
+
+/* Category Cards */
+.category-card {
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 390px;
+    box-shadow: 0 6px 20px rgba(18, 60, 50, 0.06);
+    transition: all 0.35s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 14px 30px rgba(18, 60, 50, 0.13);
+    border-color: var(--gold-light);
+}
+
+/* Category Images */
+.category-card img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Category Content */
+.category-content {
+    padding: 25px 20px;
+    text-align: center;
+}
+
+.category-content h4 {
+    color: var(--emerald);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.category-content p {
+    color: var(--text-muted);
+    font-size: 15px;
+    margin-bottom: 0;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    background-color: var(--emerald-dark);
+    color: var(--ivory);
+    padding-top: 20px;
+}
+
+.footer h3,
+.footer h5 {
+    color: var(--gold-light);
+}
+
+.footer h5 {
+    margin-bottom: 20px;
+}
+
+.footer a {
+    color: #D5DFD9;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.footer a:hover {
+    color: var(--gold-light);
+    padding-left: 4px;
+}
+
+.footer p {
+    color: #D5DFD9;
+}
+
+.footer hr {
+    border-color: rgba(197, 164, 91, 0.35);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991px) {
+
+    /* Navbar */
+    .cozy-navbar .navbar-collapse {
+        padding: 18px 0;
+    }
+
+    .cozy-navbar .nav-link {
+        padding: 12px 5px !important;
+    }
+
+    .cozy-navbar .nav-link::after {
+        display: none;
+    }
+
+    .navbar-actions {
+        padding-top: 15px;
+        border-top: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero-section {
+        padding: 60px 0 !important;
+    }
+
+    .hero-content {
+        padding-right: 12px;
+        text-align: center;
+    }
+
+    .hero-section .hero-eyebrow,
+    .hero-note {
+        justify-content: center;
+    }
+
+    .hero-section .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        height: 380px;
+    }
+
+    .hero-image-label {
+        left: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .hero-section h1 {
+        font-size: 36px;
+    }
+
+    .hero-section .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-image {
+        height: 300px;
+    }
+
+    .hero-image-label {
+        bottom: 28px;
+        padding: 12px 18px;
+    }
+
+    .section-title {
+        font-size: 32px;
+    }
+}

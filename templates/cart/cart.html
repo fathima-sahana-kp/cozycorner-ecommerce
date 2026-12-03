@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}My Cart | CozyCorner{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+
+        <h1 class="section-title text-center mb-5">My Shopping Cart</h1>
+
+        {% if cart_items %}
+
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in cart_items %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    {% if item.product.image %}
+                                        <img src="{{ item.product.image.url }}"
+                                             width="80"
+                                             height="80"
+                                             style="object-fit: cover;"
+                                             class="rounded">
+                                    {% endif %}
+                                    <strong>{{ item.product.name }}</strong>
+                                </div>
+                            </td>
+
+                            <td>₹{{ item.product.price }}</td>
+
+                            <td>
+    <form method="POST"
+          action="{% url 'update_quantity' item.id %}"
+          class="d-flex align-items-center gap-2">
+        {% csrf_token %}
+
+        <button type="submit" name="quantity"
+                value="{{ item.quantity|add:'-1' }}"
+                class="btn btn-outline-dark btn-sm">−</button>
+
+        <span>{{ item.quantity }}</span>
+
+        <button type="submit" name="quantity"
+                value="{{ item.quantity|add:'1' }}"
+                class="btn btn-outline-dark btn-sm">+</button>
+    </form>
+</td>
+
+                            <td>
+                                ₹{{ item.product.price|floatformat:2 }}
+                                × {{ item.quantity }}
+                            </td>
+                            <td>
+                                <form method="POST"
+                                    action="{% url 'remove_from_cart' item.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">
+                                        <i class="bi bi-trash"></i> Remove
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-end mt-4">
+                <h3>Total: ₹{{ total|floatformat:2 }}</h3>
+                <a href="{% url 'checkout' %}" class="btn btn-dark w-100">
+                    Proceed to Checkout
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+
+        {% else %}
+
+            <div class="text-center py-5">
+                <h4>Your cart is empty!</h4>
+                <a href="{% url 'product_list' %}"
+                   class="btn btn-dark mt-3">
+                    Continue Shopping
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

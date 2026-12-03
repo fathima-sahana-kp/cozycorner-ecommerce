@@ -1,0 +1,101 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Orders | CozyCorner{% endblock %}
+
+{% block content %}
+
+<section class="py-5" style="background-color: #F8F7F0;">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <p class="text-uppercase fw-semibold"
+               style="color: #64765B; letter-spacing: 3px;">
+                YOUR PURCHASES
+            </p>
+            <h1 class="fw-bold" style="color: #30382D;">My Orders</h1>
+            <p class="text-muted">
+                Track and manage your CozyCorner purchases.
+            </p>
+        </div>
+
+        {% if orders %}
+
+            {% for order in orders %}
+
+            <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+
+                    <div>
+                        <h5 class="fw-bold mb-1">
+                            Order #{{ order.id }}
+                        </h5>
+                        <small class="text-muted">
+                            {{ order.created_at|date:"d M Y, h:i A" }}
+                        </small>
+                    </div>
+
+                    <span class="badge rounded-pill px-3 py-2"
+                          style="background-color: #E8EBDD; color: #30382D;">
+                        {{ order.get_status_display }}
+                    </span>
+
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between flex-wrap gap-3">
+
+                    <div>
+                        <small class="text-muted">Delivery Name</small>
+                        <p class="fw-semibold mb-0">{{ order.full_name }}</p>
+                    </div>
+
+                    <div>
+                        <small class="text-muted">Total Amount</small>
+                        <h5 class="fw-bold mb-0" style="color: #64765B;">
+                            ₹{{ order.total_amount|floatformat:2 }}
+                        </h5>
+                    </div>
+
+                </div>
+
+                <div class="text-end mt-3">
+                  <a href="{% url 'order_detail' order.id %}"
+                    class="btn btn-outline-dark">
+                        View Details
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="bg-white rounded-4 shadow-sm text-center p-5">
+
+                <i class="bi bi-bag-x"
+                   style="font-size: 65px; color: #64765B;"></i>
+
+                <h4 class="fw-bold mt-3">No Orders Yet</h4>
+
+                <p class="text-muted">
+                    You haven't placed any orders with us yet.
+                </p>
+
+                <a href="{% url 'product_list' %}"
+                   class="btn btn-dark px-4">
+                    Explore Products
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

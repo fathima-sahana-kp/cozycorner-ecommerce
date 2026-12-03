@@ -1,0 +1,126 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Profile | CozyCorner{% endblock %}
+
+{% block content %}
+
+<section class="py-5" style="background-color: #F8F7F0;">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                <!-- Profile Header -->
+                <div class="rounded-4 p-4 p-md-5 mb-4 text-white"
+                     style="background-color: #30382D;">
+
+                    <div class="d-flex align-items-center gap-4">
+
+                        <div class="rounded-circle d-flex align-items-center justify-content-center"
+                             style="width: 85px; height: 85px; background-color: #64765B;">
+                            <i class="bi bi-person-fill" style="font-size: 45px;"></i>
+                        </div>
+
+                        <div>
+                            <p class="text-uppercase mb-2"
+                               style="letter-spacing: 3px; color: #D5DDCB;">
+                                MY ACCOUNT
+                            </p>
+
+                            <h2 class="fw-bold mb-1">
+                                Welcome, {{ user.username }}
+                            </h2>
+
+                            <p class="mb-0" style="color: #D5DDCB;">
+                                Manage your personal information
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Profile Form -->
+                <div class="bg-white rounded-4 shadow-sm p-4 p-md-5">
+
+                    <div class="mb-4">
+                        <h3 class="fw-bold" style="color: #30382D;">
+                            Personal Information
+                        </h3>
+
+                        <p class="text-muted">
+                            Update your contact and delivery details below.
+                        </p>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="row g-4">
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    Phone Number
+                                </label>
+                                {{ form.phone }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    Pincode
+                                </label>
+                                {{ form.pincode }}
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold">
+                                    Address
+                                </label>
+                                {{ form.address }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    City
+                                </label>
+                                {{ form.city }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">
+                                    State
+                                </label>
+                                {{ form.state }}
+                            </div>
+
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                            <a href="{% url 'home' %}"
+                               class="text-decoration-none"
+                               style="color: #64765B;">
+                                <i class="bi bi-arrow-left me-1"></i>
+                                Back to Home
+                            </a>
+
+                            <button type="submit" class="btn btn-dark px-4 py-2">
+                                <i class="bi bi-check-circle me-2"></i>
+                                Save Changes
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,156 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | CozyCorner{% endblock %}
+
+{% block content %}
+
+<section class="contact-section py-5">
+    <div class="container py-lg-5">
+
+        <!-- Page Heading -->
+        <div class="text-center mb-5">
+            <span class="text-uppercase fw-semibold"
+                  style="color: #64765B; letter-spacing: 3px;">
+                GET IN TOUCH
+            </span>
+
+            <h1 class="display-5 fw-bold mt-3">
+                We'd Love to Hear From You
+            </h1>
+
+            <p class="text-muted mx-auto" style="max-width: 600px;">
+                Have a question about our products or need some help?
+                We're always happy to connect with you.
+            </p>
+        </div>
+
+        <div class="row g-4 g-lg-5 align-items-stretch">
+
+            <!-- Contact Information -->
+            <div class="col-lg-5">
+                <div class="h-100 p-4 p-lg-5 rounded-4 text-white"
+                     style="background-color: #30382D;">
+
+                    <h2 class="fw-bold mb-3">Let's Talk</h2>
+
+                    <p class="mb-5" style="color: #D7DDCF;">
+                        Your comfort matters to us. Reach out and
+                        let us help make your home feel special.
+                    </p>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="fs-4">
+                            <i class="bi bi-envelope"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Email Us</h6>
+                            <p class="mb-0" style="color: #D7DDCF;">
+                                support@cozycorner.com
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 mb-4">
+                        <div class="fs-4">
+                            <i class="bi bi-telephone"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Call Us</h6>
+                            <p class="mb-0" style="color: #D7DDCF;">
+                                +91 98765 43210
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 mb-5">
+                        <div class="fs-4">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+                        <div>
+                            <h6 class="fw-bold mb-1">Our Location</h6>
+                            <p class="mb-0" style="color: #D7DDCF;">
+                                Kerala, India
+                            </p>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: #78816F;">
+
+                    <h6 class="fw-bold mt-4 mb-3">Follow Our Journey</h6>
+
+                    <div class="d-flex gap-3 fs-4">
+                        <a href="#" class="text-white">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                        <a href="#" class="text-white">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="#" class="text-white">
+                            <i class="bi bi-pinterest"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-7">
+                <div class="h-100 p-4 p-lg-5 rounded-4 shadow-sm"
+                     style="background-color: #F8F7F0;">
+
+                    <h2 class="fw-bold mb-2">Send Us a Message</h2>
+
+                    <p class="text-muted mb-4">
+                        Fill in the details below and we'll get back to you.
+                    </p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Your Name
+                            </label>
+                            {{ form.name }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Email Address
+                            </label>
+                            {{ form.email }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">
+                                Subject
+                            </label>
+                            {{ form.subject }}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                Your Message
+                            </label>
+                            {{ form.message }}
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-dark btn-lg w-100"
+                                style="background-color: #64765B;
+                                       border-color: #64765B;">
+                            Send Message
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

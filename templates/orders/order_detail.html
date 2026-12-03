@@ -1,0 +1,112 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Order Details | CozyCorner{% endblock %}
+
+{% block content %}
+
+<section class="py-5" style="background-color: #F8F7F0;">
+    <div class="container">
+
+        <div class="mb-4">
+            <a href="{% url 'my_orders' %}"
+               class="text-decoration-none"
+               style="color: #64765B;">
+                <i class="bi bi-arrow-left me-2"></i>Back to My Orders
+            </a>
+        </div>
+
+        <div class="text-center mb-5">
+            <p class="text-uppercase fw-semibold"
+               style="color: #64765B; letter-spacing: 3px;">
+                ORDER INFORMATION
+            </p>
+            <h1 class="fw-bold" style="color: #30382D;">
+                Order #{{ order.id }}
+            </h1>
+            <p class="text-muted">
+                Placed on {{ order.created_at|date:"d M Y, h:i A" }}
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Products -->
+            <div class="col-lg-7">
+                <div class="bg-white rounded-4 shadow-sm p-4">
+
+                    <h4 class="fw-bold mb-4">Ordered Products</h4>
+
+                    {% for item in order.items.all %}
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <div>
+                            <h6 class="fw-semibold mb-1">
+                                {{ item.product.name }}
+                            </h6>
+                            <small class="text-muted">
+                                Quantity: {{ item.quantity }}
+                            </small>
+                        </div>
+
+                        <span class="fw-bold">
+                            ₹{{ item.price|floatformat:2 }}
+                        </span>
+
+                    </div>
+
+                    <hr>
+
+                    {% endfor %}
+
+                    <div class="d-flex justify-content-between mt-3">
+                        <h5 class="fw-bold">Total</h5>
+                        <h5 class="fw-bold" style="color: #64765B;">
+                            ₹{{ order.total_amount|floatformat:2 }}
+                        </h5>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Delivery Details -->
+            <div class="col-lg-5">
+
+                <div class="bg-white rounded-4 shadow-sm p-4 mb-4">
+
+                    <h4 class="fw-bold mb-3">Delivery Address</h4>
+
+                    <p class="fw-semibold mb-1">{{ order.full_name }}</p>
+                    <p class="text-muted mb-1">{{ order.phone }}</p>
+                    <p class="text-muted mb-1">{{ order.address }}</p>
+                    <p class="text-muted mb-0">
+                        {{ order.city }}, {{ order.state }} - {{ order.pincode }}
+                    </p>
+
+                </div>
+
+                <div class="rounded-4 p-4"
+                     style="background-color: #E8EBDD;">
+
+                    <h4 class="fw-bold mb-3">Order Status</h4>
+
+                    <h5 style="color: #64765B;">
+                        <i class="bi bi-box-seam me-2"></i>
+                        {{ order.get_status_display }}
+                    </h5>
+
+                    <p class="text-muted mb-0">
+                        Your order status will be updated as it progresses.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
