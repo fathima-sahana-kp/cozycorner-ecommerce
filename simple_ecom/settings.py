@@ -17,6 +17,7 @@ DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
 ALLOWED_HOSTS = [
     'cozycorner-ecom-django.vercel.app',
+    '.vercel.app',
     'localhost',
     '127.0.0.1',
 ]
