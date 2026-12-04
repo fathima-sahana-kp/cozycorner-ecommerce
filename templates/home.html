@@ -1,9 +1,8 @@
 
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Home | CozyCorner{% endblock %}
-
-{% block content %}
 
 <!-- Hero Section -->
 <section class="hero-section">
@@ -45,10 +44,10 @@
                    class="text-decoration-none">
 
                     <div class="hero-image-wrap">
-                        <img
-                            src="../static/images/Screenshot 2026-12-02 231135.png"
-                            alt="Elegant living room interior"
-                            class="hero-image">
+                       <img
+                        src="{% static 'images/Screenshot 2026-12-02 231135.png' %}"
+                        alt="Elegant living room interior"
+                        class="hero-image">
 
                         <div class="hero-image-label">
                             <span>CURATED LUXURY</span>
